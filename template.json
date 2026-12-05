@@ -1,0 +1,200 @@
+{
+  "templateVersion": "1.0.0",
+  "object": {
+    "key": "custom_objects.medicare_eligibility",
+    "labels": {
+      "singular": "Medicare Eligibility",
+      "plural": "Medicare Eligibility"
+    },
+    "description": "MARx captures and eligibility details (unmatched and matched)",
+    "primaryFieldKey": "first"
+  },
+  "folder": {
+    "name": "Medicare Eligibility Info"
+  },
+  "fields": [
+    {
+      "key": "first",
+      "name": "First",
+      "dataType": "TEXT",
+      "description": "First name as supplied by the source. Primary display field; not unique."
+    },
+    {
+      "key": "last",
+      "name": "Last",
+      "dataType": "TEXT",
+      "description": "Last name as supplied by the source."
+    },
+    {
+      "key": "dob",
+      "name": "DOB",
+      "dataType": "DATE",
+      "description": "Birth date. Use date-only display."
+    },
+    {
+      "key": "zip",
+      "name": "ZIP",
+      "dataType": "TEXT",
+      "description": "Postal ZIP code. Preserve leading zeros and ZIP+4 when supplied."
+    },
+    {
+      "key": "mbi",
+      "name": "MBI",
+      "dataType": "TEXT",
+      "description": "Medicare Beneficiary Identifier as supplied by the authorized source."
+    },
+    {
+      "key": "ssn",
+      "name": "SSN",
+      "dataType": "TEXT",
+      "placeholder": "XXX-XX-1234",
+      "description": "Masked value only. This text field does not automatically mask or validate values. Do not infer an SSN from a MARx claim number."
+    },
+    {
+      "key": "medicaid",
+      "name": "Medicaid",
+      "dataType": "SINGLE_OPTIONS",
+      "description": "Reported Medicaid status or category.",
+      "options": [
+        {"key": "no", "label": "No"},
+        {"key": "yes", "label": "Yes"},
+        {"key": "qmb", "label": "QMB"},
+        {"key": "qmb_plus", "label": "QMB+"},
+        {"key": "slmb", "label": "SLMB"},
+        {"key": "slmb_plus", "label": "SLMB+"},
+        {"key": "qi", "label": "QI"},
+        {"key": "qdwi", "label": "QDWI"},
+        {"key": "fbde", "label": "FBDE"},
+        {"key": "unknown", "label": "Unknown"},
+        {"key": "other", "label": "Other"}
+      ]
+    },
+    {
+      "key": "lis",
+      "name": "LIS",
+      "dataType": "SINGLE_OPTIONS",
+      "description": "Reported Low-Income Subsidy status or level.",
+      "options": [
+        {"key": "no", "label": "No"},
+        {"key": "l1", "label": "L1"},
+        {"key": "l2", "label": "L2"},
+        {"key": "l3", "label": "L3"},
+        {"key": "unknown", "label": "Unknown"}
+      ]
+    },
+    {
+      "key": "part_d",
+      "name": "Part D",
+      "dataType": "SINGLE_OPTIONS",
+      "description": "Reported Part D status.",
+      "options": [
+        {"key": "yes", "label": "Yes"},
+        {"key": "no", "label": "No"},
+        {"key": "unknown", "label": "Unknown"}
+      ]
+    },
+    {
+      "key": "lep_monthly",
+      "name": "LEP (Monthly)",
+      "dataType": "MONETORY",
+      "description": "Monthly late enrollment penalty dollar amount. This is not a count of uncovered months."
+    },
+    {
+      "key": "a_effective",
+      "name": "A Effective",
+      "dataType": "DATE",
+      "description": "Medicare Part A effective date. Use date-only display."
+    },
+    {
+      "key": "b_effective",
+      "name": "B Effective",
+      "dataType": "DATE",
+      "description": "Medicare Part B effective date. Use date-only display."
+    },
+    {
+      "key": "plan_name_current",
+      "name": "Plan Name (Current)",
+      "dataType": "TEXT",
+      "description": "Current plan name as supplied by the source."
+    },
+    {
+      "key": "prior_plan_name",
+      "name": "Prior Plan Name",
+      "dataType": "TEXT",
+      "description": "Prior plan name as supplied by the source."
+    },
+    {
+      "key": "possible_sep",
+      "name": "Possible SEP",
+      "dataType": "TEXT",
+      "description": "Potential Special Enrollment Period for manual verification. This field does not determine or confirm eligibility."
+    },
+    {
+      "key": "address",
+      "name": "Address",
+      "dataType": "TEXT",
+      "description": "Street, city and state address as supplied by the source."
+    },
+    {
+      "key": "county",
+      "name": "County",
+      "dataType": "TEXT",
+      "description": "County as supplied by the source."
+    }
+  ],
+  "association": {
+    "configurationOnly": true,
+    "requiresNativeUi": true,
+    "note": "This is a setup specification, not a public API request payload. Configure the relationship limits in HighLevel's native UI.",
+    "key": "medicare_eligibility_contact",
+    "firstObjectKey": "custom_objects.medicare_eligibility",
+    "firstObjectLabel": "Eligibility Captures",
+    "secondObjectKey": "contact",
+    "secondObjectLabel": "Contact",
+    "relationship": {
+      "maxContactsPerCapture": 1,
+      "capturesPerContact": "many",
+      "expectedPreview": [
+        "A Medicare Eligibility can be associated to 1 Contact.",
+        "A Contact can be associated to many Medicare Eligibility."
+      ]
+    }
+  },
+  "views": {
+    "configurationOnly": true,
+    "requiresNativeUi": true,
+    "note": "These are native saved-view setup specifications, not payloads for a documented public SmartList API.",
+    "columns": [
+      {"key": "first", "name": "First", "width": 100},
+      {"key": "last", "name": "Last", "width": 100},
+      {"key": "dob", "name": "DOB", "width": 100},
+      {"key": "zip", "name": "ZIP", "width": 100},
+      {"key": "mbi", "name": "MBI", "width": 100},
+      {"key": "ssn", "name": "SSN", "width": 100},
+      {"key": "medicaid", "name": "Medicaid", "width": 100},
+      {"key": "lis", "name": "LIS", "width": 100},
+      {"key": "part_d", "name": "Part D", "width": 100},
+      {"key": "lep_monthly", "name": "LEP (Monthly)", "width": 100},
+      {"key": "a_effective", "name": "A Effective", "width": 100},
+      {"key": "b_effective", "name": "B Effective", "width": 100},
+      {"key": "plan_name_current", "name": "Plan Name (Current)", "width": 100},
+      {"key": "prior_plan_name", "name": "Prior Plan Name", "width": 100},
+      {"key": "possible_sep", "name": "Possible SEP", "width": 100},
+      {"key": "address", "name": "Address", "width": 100},
+      {"key": "county", "name": "County", "width": 100},
+      {"key": "association.contact", "name": "Contact (Associated Contacts)", "width": 120}
+    ],
+    "sort": {"field": "createdAt", "direction": "desc"},
+    "lists": [
+      {"name": "All Records", "filters": []},
+      {
+        "name": "Unmatched",
+        "filters": [{"field": "association.contact", "operator": "is_empty"}]
+      },
+      {
+        "name": "Matched",
+        "filters": [{"field": "association.contact", "operator": "is_not_empty"}]
+      }
+    ]
+  }
+}
